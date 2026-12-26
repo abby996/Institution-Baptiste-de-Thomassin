@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institution Baptiste de Thomassin (IBT)</title>
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome CDN (pour les icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Personnalisé -->
+    <style>
+        :root {
+            --primary-color: #003366;   /* Bleu institutionnel */
+            --primary-dark: #002244;
+            --secondary-color: #d4af37; /* Doré */
+            --secondary-dark: #b89528;
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            padding-top: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* ============================================
+           HEADER / NAVBAR
+           ============================================ */
+        .header-custom {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom {
+            background-color: transparent;
+            padding: 0.75rem 0;
+            transition: padding 0.3s ease;
+        }
+
+        .header-custom.scrolled {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-custom.scrolled .navbar-custom {
+            padding: 0.4rem 0;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .navbar-brand:hover {
+            transform: scale(1.03);
+        }
+
+        .navbar-custom .navbar-brand img {
+            border: 2px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .navbar-brand:hover img {
+            transform: rotate(-5deg);
+        }
+
+        .navbar-custom .navbar-brand .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .navbar-custom .navbar-brand .brand-text small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.6rem 1rem !important;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: var(--secondary-color);
+        }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0.3rem;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .btn-login {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            padding: 8px 22px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-login:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.7rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23d4af37' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-custom .navbar-collapse {
+                background-color: var(--primary-dark);
+                margin-top: 0.75rem;
+                padding: 1rem;
+                border-radius: 10px;
+                border-top: 3px solid var(--secondary-color);
+            }
+
+            .navbar-custom .nav-link {
+                padding: 0.75rem 1rem !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .navbar-custom .nav-link::after {
+                display: none;
+            }
+
+            .navbar-custom .nav-item:last-child {
+                border-bottom: none;
+                margin-top: 0.75rem;
+            }
+
+            .btn-login {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ============================================
+           STYLES DU RESTE DU SITE
+           ============================================ */
+        .carousel-item {
+            height: 70vh;
+            min-height: 400px;
+            background: no-repeat center center/cover;
+        }
+        .carousel-caption {
+            background: rgba(0, 51, 102, 0.75);
+            padding: 2rem;
+            border-radius: 10px;
+            bottom: 20%;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- SECTION HISTOIRE --- */
+        .histoire-section {
+            padding: 5rem 0;
+        }
+        .histoire-block {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            height: 100%;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary-color);
+        }
+        .histoire-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .histoire-block h3 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .histoire-block h3 i {
+            color: var(--secondary-color);
+        }
+        .histoire-block p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* --- TIMELINE --- */
+        .timeline-section {
+            background: linear-gradient(135deg, #f0f4f8, #e8eef5);
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            top: 30px;
+            z-index: 1;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+        }
+
+        .timeline-item.left::after {
+            right: -13px;
+        }
+
+        .timeline-item.right::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            background: #fff;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .timeline-item.right .timeline-content {
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .timeline-item.left .timeline-content {
+            border-right: 4px solid var(--secondary-color);
+            border-left: none;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 55px;
+                padding-right: 0;
+                text-align: left !important;
+            }
+
+            .timeline-item.right {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 9px !important;
+                right: auto !important;
+            }
+
+            .timeline-item.left .timeline-content,
+            .timeline-item.right .timeline-content {
+                border-left: 4px solid var(--secondary-color);
+                border-right: none;
+            }
+        }
+
+        /* --- GALERIE PHOTOS --- */
+        .galerie-section {
+            padding: 5rem 0;
+        }
+
+        .galerie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .galerie-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+        }
+
+        .galerie-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .galerie-item:hover img {
+            transform: scale(1.12);
+        }
+
+        .galerie-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 51, 102, 0.9), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            color: #fff;
+        }
+
+        .galerie-item:hover .galerie-overlay {
+            opacity: 1;
+        }
+
+        .galerie-overlay h5 {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+            color: var(--secondary-color);
+        }
+
+        .galerie-overlay p {
+            font-size: 0.82rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .galerie-overlay i {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            opacity: 0.8;
+        }
+
+        /* --- IBT TV --- */
+        .ibt-tv-section {
+            background-color: var(--light-bg);
+        }
+        .ratio-iframe {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* ============================================
+           SECTION NEWSLETTER (NOUVEAU)
+           ============================================ */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: #fff;
+            padding: 4.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .newsletter-section::after {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            left: -120px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .newsletter-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin: 0 auto 1.5rem;
+        }
+
+        .newsletter-section h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-section h2 span {
+            color: var(--secondary-color);
+        }
+
+        .newsletter-section p.lead-text {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .newsletter-form {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form .input-group {
+            background: #fff;
+            border-radius: 50px;
+            padding: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter-form .form-control {
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 1.5rem;
+            font-size: 0.95rem;
+            background: transparent;
+            color: #333;
+        }
+
+        .newsletter-form .form-control:focus {
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .newsletter-form .btn-subscribe {
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+            color: var(--primary-color);
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .newsletter-form .btn-subscribe:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            transform: scale(1.03);
+        }
+
+        .newsletter-note {
+            font-size: 0.82rem;
+            opacity: 0.7;
+            margin-top: 1rem;
+        }
+
+        .newsletter-note i {
+            color: var(--secondary-color);
+            margin-right: 4px;
+        }
+
+        .newsletter-alert {
+            max-width: 550px;
+            margin: 1rem auto 0;
+            display: none;
+        }
+
+        @media (max-width: 576px) {
+            .newsletter-section h2 {
+                font-size: 1.5rem;
+            }
+            .newsletter-form .btn-subscribe .btn-text {
+                display: none;
+            }
+            .newsletter-form .input-group {
+                flex-wrap: nowrap;
+            }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-color);
+            color: #ccc;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         1. HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header-custom sticky-top" id="mainHeader">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#">
+                    <img src="https://via.placeholder.com/45x45/d4af37/003366?text=IBT" 
+                         alt="Logo IBT" 
+                         class="rounded-circle me-2"
+                         width="45" height="45">
+                    <span class="brand-text">
+                        IBT
+                        <small>Institution Baptiste</small>
+                    </span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#navbarContent" 
+                        aria-controls="navbarContent" 
+                        aria-expanded="false" 
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="undex2.html">acceuil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="pedagogie.html">pedagogie></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#admission">Admission</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-login" href="classroom.html">
+                                <i class="fa-solid fa-user"></i> SAle de classe
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         2. CARROUSEL
+         ============================================ -->
+    <section id="presentation" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#presentation" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#presentation" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#presentation" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');">
+                <div class="carousel-caption">
+                    <h1 class="display-5 fw-bold">Institution Baptiste de Thomassin</h1>
+                    <p class="lead">L'excellence académique ancrée dans les valeurs chrétiennes.</p>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200');">
+                <div class="carousel-caption">
+                    <h2 class="display-6 fw-bold">Un Cadre Épanouissant</h2>
+                    <p class="lead">Un environnement propice à l'apprentissage et au développement personnel.</p>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1200');">
+                <div class="carousel-caption">
+                    <h2 class="display-6 fw-bold">Formation de Qualité</h2>
+                    <p class="lead">Préparer la jeunesse à devenir les leaders de demain.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#presentation" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#presentation" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </section>
+
+    <!-- ============================================
+         3. SECTION HISTORIQUE & VISION
+         ============================================ -->
+    <section id="a-propos" class="histoire-section">
+        <div class="container">
+            <h2 class="text-center section-title">Notre Historique & Vision</h2>
+            <div class="row g-4 align-items-stretch mt-2">
+                <div class="col-md-6">
+                    <div class="histoire-block">
+                        <h3><i class="fa-solid fa-book-bookmark me-2"></i>Notre Histoire</h3>
+                        <p>
+                            Fondée sur des principes chrétiens solides, l'<strong>Institution Baptiste de Thomassin (IBT)</strong> forme depuis plusieurs générations des élèves accomplis tant sur le plan académique que moral. Depuis sa création, l'établissement s'est imposé comme une référence dans la zone en offrant un enseignement rigoureux et adapté aux défis modernes.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="histoire-block">
+                        <h3><i class="fa-solid fa-eye me-2"></i>Notre Vision Baptiste</h3>
+                        <p>
+                            En tant qu'école baptiste, notre vision repose sur le développement intégratif de la personne : l'esprit, le corps et l'âme. Nous promouvons la discipline, le respect, l'intégrité et la recherche constante de l'excellence sous la lumière des valeurs évangéliques.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         4. SECTION TIMELINE
+         ============================================ -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="text-center section-title">Notre Parcours à Travers le Temps</h2>
+            <p class="text-center text-muted mb-5" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                Découvrez les grandes étapes qui ont marqué l'histoire de l'Institution Baptiste de Thomassin.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">1985</span>
+                        <h4><i class="fa-solid fa-flag me-2"></i>Fondation de l'IBT</h4>
+                        <p>Création de l'Institution Baptiste de Thomassin par des membres dévoués de la communauté baptiste, avec une mission claire : offrir une éducation chrétienne de qualité.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">1992</span>
+                        <h4><i class="fa-solid fa-school me-2"></i>Ouverture du cycle secondaire</h4>
+                        <p>L'établissement s'agrandit et ouvre ses portes au niveau secondaire, permettant aux élèves de poursuivre leur parcours au sein de l'IBT.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2001</span>
+                        <h4><i class="fa-solid fa-building me-2"></i>Construction de nouveaux locaux</h4>
+                        <p>Grâce au soutien de partenaires et de la communauté, de nouveaux bâtiments modernes sont construits pour accueillir un nombre croissant d'élèves.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2010</span>
+                        <h4><i class="fa-solid fa-laptop me-2"></i>Introduction des technologies éducatives</h4>
+                        <p>Mise en place d'une salle informatique et intégration progressive des outils numériques dans l'enseignement.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2018</span>
+                        <h4><i class="fa-solid fa-trophy me-2"></i>Première promotion de bacheliers distingués</h4>
+                        <p>Les élèves de l'IBT se distinguent aux examens officiels, confirmant l'excellence académique de l'établissement.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h4><i class="fa-solid fa-rocket me-2"></i>Cap vers l'avenir</h4>
+                        <p>L'IBT poursuit sa mission avec de nouveaux projets : modernisation des infrastructures, renforcement des activités parascolaires et extension des programmes académiques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         5. SECTION GALERIE PHOTOS
+         ============================================ -->
+    <section class="galerie-section" id="galerie">
+        <div class="container">
+            <h2 class="text-center section-title">Galerie Photos</h2>
+            <p class="text-center text-muted mb-5" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                Quelques moments forts de la vie à l'IBT : activités, événements, sorties et bien plus encore.
+            </p>
+
+            <div class="galerie-grid">
+                <div class="galerie-item">
+                    <img src="image/DSC00227.JPG" alt="Salle de classe">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Vie en classe</h5>     
+                        <p>Apprentissage et échanges quotidiens</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/DSC00228.JPG" alt="Activités sportives">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Activités sportives</h5>
+                        <p>Esprit d'équipe et dépassement de soi</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/DSC00224.JPG" alt="Événement scolaire">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Événements scolaires</h5>
+                        <p>Célébrations et moments de partage</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/IMG-20250907-WA0007.jpg">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Chorale & Louange</h5>
+                        <p>Exprimer sa foi à travers le chant</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/IMG-20260212-WA0006.jpg">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Bibliothèque</h5>
+                        <p>Un espace dédié à la lecture</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/DSC00223.JPG">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Théâtre & Expression</h5>
+                        <p>Confiance en soi et créativité</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/IMG-20260212-WA0004.jpg">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Basket-ball</h5>
+                        <p>Compétition et fair-play</p>
+                    </div>
+                </div>
+
+                <div class="galerie-item">
+                    <img src="image/IMG-20250907-WA0007.jpg" alt="Chapelle">
+                    <div class="galerie-overlay">
+                        <i class="fa-solid fa-expand"></i>
+                        <h5>Chapelle</h5>
+                        <p>Moments de recueillement et de foi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         6. SECTION IBT TV
+         ============================================ -->
+    <section class="py-5 ibt-tv-section" id="ibt-tv">
+        <div class="container py-4">
+            <h2 class="text-center section-title">IBT TV</h2>
+            <p class="text-center text-muted mb-4">Abonnez-vous à notre chaîne YouTube pour suivre la vie communautaire et nos activités scolaires.</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="ratio ratio-16x9 ratio-iframe">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="IBT TV" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         7. SECTION NEWSLETTER (NOUVEAU)
+         ============================================ -->
+    <section class="newsletter-section" id="newsletter">
+        <div class="container newsletter-container">
+            <div class="text-center">
+                <div class="newsletter-icon">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <h2>Restez <span>informé</span></h2>
+                <p class="lead-text">
+                    Abonnez-vous à notre newsletter pour recevoir les dernières nouvelles de l'IBT : 
+                    événements, activités, annonces et bien plus encore, directement dans votre boîte mail.
+                </p>
+
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <div class="input-group">
+                        <input type="email" 
+                               class="form-control" 
+                               id="newsletterEmail" 
+                               placeholder="Votre adresse e-mail" 
+                               aria-label="Votre adresse e-mail"
+                               required>
+                        <button class="btn btn-subscribe" type="submit">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span class="btn-text">S'abonner</span>
+                        </button>
+                    </div>
+                    <div class="newsletter-alert alert alert-success" id="newsletterAlert" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i>
+                        Merci ! Votre abonnement a bien été enregistré.
+                    </div>
+                    <p class="newsletter-note">
+                        <i class="fa-solid fa-lock"></i>
+                        Nous respectons votre vie privée. Vous pouvez vous désabonner à tout moment.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         8. FOOTER
+         ============================================ -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">IBT</h5>
+                    <p>Institution Baptiste de Thomassin. Éducation rigoureuse, valeurs chrétiennes et avenir prometteur pour nos enfants.</p>
+                </div>
+                <div class="col-md-4" id="emplacement">
+                    <h5 class="text-white mb-3">Contact & Localisation</h5>
+                    <p class="mb-1"><i class="fa-solid fa-location-dot me-2 text-warning"></i> Thomassin, Haïti</p>
+                    <p class="mb-1"><i class="fa-solid fa-phone me-2 text-warning"></i> +509 36 19 2447</p>
+                    <p><i class="fa-solid fa-envelope me-2 text-warning"></i> contact@ibt.edu.ht</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">Suivez-nous</h5>
+                    <p>Retrouvez-nous sur les réseaux sociaux :</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center pt-2">
+                <p class="small mb-0">&copy; 2026 Institution Baptiste de Thomassin (IBT). Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script personnalisé -->
+    <script>
+        // Effet de scroll sur le header
+        const header = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Gestion du lien actif au clic
+        const navLinks = document.querySelectorAll('.navbar-custom .nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Fermer le menu mobile au clic sur un lien
+        const navbarCollapse = document.getElementById('navbarContent');
+        const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+        
+        document.querySelectorAll('#navbarContent .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    bsCollapse.hide();
+                }
+            });
+        });
+
+        // Gestion du formulaire Newsletter
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterEmail = document.getElementById('newsletterEmail');
+        const newsletterAlert = document.getElementById('newsletterAlert');
+
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validation simple de l'e-mail
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(newsletterEmail.value.trim())) {
+                newsletterEmail.classList.add('is-invalid');
+                newsletterEmail.focus();
+                return;
+            }
+
+            newsletterEmail.classList.remove('is-invalid');
+            
+            // Affichage du message de confirmation
+            newsletterAlert.style.display = 'block';
+            newsletterForm.reset();
+
+            // Masquer le message après 5 secondes
+            setTimeout(() => {
+                newsletterAlert.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

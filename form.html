@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription en Ligne - Institution Baptiste de Thomassin (IBT)</title>
+    <meta name="description" content="Remplissez le formulaire d'inscription en ligne pour l'Institution Baptiste de Thomassin (IBT). Une éducation chrétienne d'excellence depuis 1972.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --primary-blue-dark: #003d82;
+            --accent-gold: #ffc107;
+            --whatsapp-green: #25d366;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+        }
+        
+        * { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+            color: var(--dark-text);
+        }
+        
+        /* ===== BANNIÈRE SUPÉRIEURE ===== */
+        .top-banner {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #007bff 100%);
+            color: white;
+            padding: 10px 0;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item i { color: var(--accent-gold); }
+        
+        .whatsapp-number {
+            background-color: var(--whatsapp-green);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .whatsapp-number:hover {
+            background-color: #128C7E;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .school-email {
+            color: white;
+            text-decoration: none;
+            padding-left: 15px;
+            border-left: 2px solid rgba(255,255,255,0.3);
+            transition: color 0.3s;
+        }
+        
+        .school-email:hover { color: var(--accent-gold); }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-blue) !important;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .navbar-nav .nav-link {
+            color: #333;
+            font-weight: 600;
+            margin: 0 8px;
+            padding: 10px 18px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        /* ===== HERO INSCRIPTION ===== */
+        .inscription-hero {
+            position: relative;
+            width: 100%;
+            height: 45vh;
+            min-height: 350px;
+            background: linear-gradient(rgba(0, 61, 130, 0.85), rgba(0, 86, 179, 0.85)), 
+                        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-bottom: 8px solid var(--accent-gold);
+        }
+        
+        .inscription-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+        
+        .inscription-hero p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+        
+        /* ===== SECTIONS ===== */
+        .section-spacieux {
+            padding: 80px 0;
+        }
+        
+        /* ===== FORMULAIRE ===== */
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 6px solid var(--primary-blue);
+        }
+        
+        .form-header {
+            background: var(--light-bg);
+            padding: 30px 40px;
+            border-bottom: 2px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .form-header h3 {
+            color: var(--primary-blue);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .form-body {
+            padding: 40px;
+        }
+        
+        /* Titres des sections du formulaire */
+        .form-section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0,86,179,0.15);
+            background-color: white;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        /* Bouton d'envoi */
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-blue), #007bff);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,86,179,0.3);
+            color: white;
+        }
+        
+        /* ===== DOCUMENTS À FOURNIR ===== */
+        .doc-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            height: 100%;
+            border-left: 5px solid var(--accent-gold);
+        }
+        
+        .doc-card h4 {
+            color: var(--primary-blue);
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .doc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .doc-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+        
+        .doc-list li:last-child { border-bottom: none; }
+        
+        .doc-list li i {
+            color: var(--primary-blue);
+            margin-top: 4px;
+            font-size: 1.1rem;
+        }
+        
+        /* ===== CONTACT AIDE ===== */
+        .help-box {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .help-box i.fa-headset {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+        
+        .help-box h3 { font-weight: 800; margin-bottom: 15px; }
+        .help-box p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 25px; }
+        
+        .btn-whatsapp-help {
+            background-color: var(--whatsapp-green);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-whatsapp-help:hover {
+            background-color: #128C7E;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1a2e;
+            color: #a0aec0;
+            padding: 60px 0 20px;
+        }
+        
+        footer h5 { color: var(--accent-gold); margin-bottom: 25px; font-weight: 700; }
+        footer a { color: #a0aec0; text-decoration: none; transition: color 0.3s; }
+        footer a:hover { color: var(--accent-gold); }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .inscription-hero h1 { font-size: 2.2rem; }
+            .form-body { padding: 25px; }
+            .form-header { padding: 25px; }
+            .contact-info { flex-direction: column; text-align: center; }
+            .school-email { border-left: none; padding-left: 0; }
+            .section-spacieux { padding: 50px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== BANNIÈRE SUPÉRIEURE ===== -->
+<div class="top-banner">
+    <div class="container">
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-church"></i>
+                <span class="fw-bold">Institution Baptiste de Thomassin (IBT)</span>
+            </div>
+            <div class="contact-item">
+                <a href="https://wa.me/50938073652" class="whatsapp-number" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> +509 3807 3652
+                </a>
+                <a href="mailto:instbaptistethomassin.com" class="school-email">
+                    <i class="fas fa-envelope"></i> instbaptistethomassin.com
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="fas fa-graduation-cap" style="color: var(--primary-blue);"></i>
+            Institution Baptiste de Thomassin
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="presentation.html">Présentation</a></li>
+                <li class="nav-item"><a class="nav-link" href="staff.html">Staff</a></li>
+                <li class="nav-item"><a class="nav-link" href="evenements.html">Événements</a></li>
+                <li class="nav-item"><a class="nav-link active" href="inscription.html">Inscription</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO INSCRIPTION ===== -->
+<section class="inscription-hero">
+    <div class="container">
+        <h1>Formulaire d'Inscription</h1>
+        <p>Rejoignez la famille IBT pour l'année académique 2026-2027</p>
+    </div>
+</section>
+
+<!-- ===== SECTION FORMULAIRE ET DOCUMENTS ===== -->
+<section class="section-spacieux bg-light">
+    <div class="container">
+        <div class="row g-5">
+            
+            <!-- Colonne Formulaire -->
+            <div class="col-lg-8">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h3><i class="fas fa-edit me-2"></i> Remplissez le formulaire</h3>
+                        <p class="mb-0 text-muted">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+                    </div>
+                    
+                    <div class="form-body">
+                        <!-- ATTENTION : L'action du formulaire déclenche le script d'envoi WhatsApp -->
+                        <form id="formInscription" onsubmit="envoyerInscription(event)">
+                            
+                            <!-- 1. INFORMATIONS DE L'ÉLÈVE -->
+                            <div class="form-section-title">
+                                <i class="fas fa-user-graduate"></i> Informations de l'élève
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nom de l'élève *</label>
+                                    <input type="text" class="form-control" id="nomEleve" required placeholder="Nom de famille">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Prénom de l'élève *</label>
+                                    <input type="text" class="form-control" id="prenomEleve" required placeholder="Prénom(s)">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Date de naissance *</label>
+                                    <input type="date" class="form-control" id="dateNaissance" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Sexe *</label>
+                                    <select class="form-select" id="sexe" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="Masculin">Masculin</option>
+                                        <option value="Féminin">Féminin</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Classe demandée *</label>
+                                    <select class="form-select" id="classe" required>
+                                        <option value="">Choisir une classe...</option>
+                                        <optgroup label="Préscolaire">
+                                            <option>Petite Section (PS)</option>
+                                            <option>Moyenne Section (MS)</option>
+                                            <option>Grande Section (GS)</option>
+                                        </optgroup>
+                                        <optgroup label="Primaire (1er et 2ème cycle)">
+                                            <option>1ère Année Fondamentale</option>
+                                            <option>2ème Année Fondamentale</option>
+                                            <option>3ème Année Fondamentale</option>
+                                            <option>4ème Année Fondamentale</option>
+                                            <option>5ème Année Fondamentale</option>
+                                            <option>6ème Année Fondamentale</option>
+                                        </optgroup>
+                                        <optgroup label="Secondaire (3ème cycle)">
+                                            <option>7ème Année (3ème cycle)</option>
+                                            <option>8ème Année (3ème cycle)</option>
+                                            <option>9ème Année (3ème cycle)</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 2. INFORMATIONS DES PARENTS -->
+                            <div class="form-section-title mt-5">
+                                <i class="fas fa-users"></i> Informations des Parents / Tuteurs
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nom complet du Père</label>
+                                    <input type="text" class="form-control" id="nomPere" placeholder="Nom du père">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nom complet de la Mère</label>
+                                    <input type="text" class="form-control" id="nomMere" placeholder="Nom de la mère">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Téléphone WhatsApp *</label>
+                                    <input type="tel" class="form-control" id="telephone" required placeholder="+509 XXXX XXXX">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Adresse Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="exemple@email.com">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Adresse complète *</label>
+                                    <input type="text" class="form-control" id="adresse" required placeholder="Rue, quartier, ville">
+                                </div>
+                            </div>
+
+                            <!-- 3. INFORMATIONS COMPLÉMENTAIRES -->
+                            <div class="form-section-title mt-5">
+                                <i class="fas fa-sticky-note"></i> Informations Complémentaires
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-12">
+                                    <label class="form-label">Dernière école fréquentée</label>
+                                    <input type="text" class="form-control" id="ecolePrecedente" placeholder="Nom de l'école précédente (le cas échéant)">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Allergies ou conditions médicales particulières</label>
+                                    <textarea class="form-control" id="allergies" rows="2" placeholder="Précisez ici si votre enfant a des besoins particuliers..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- ACCEPTATION ET ENVOI -->
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="certification" required>
+                                <label class="form-check-label" for="certification" style="font-size: 0.95rem;">
+                                    Je certifie que les informations fournies sont exactes et j'accepte que l'école 
+                                    utilise ces données pour le traitement de la demande d'inscription. *
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i> 
+                                Envoyer la demande via WhatsApp
+                            </button>
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne Documents et Aide -->
+            <div class="col-lg-4">
+                <!-- Documents à fournir -->
+                <div class="doc-card mb-4">
+                    <h4><i class="fas fa-folder-open me-2"></i> Documents à fournir</h4>
+                    <p class="text-muted mb-3">Pour finaliser l'inscription, veuillez préparer les documents suivants :</p>
+                    <ul class="doc-list">
+                        <li><i class="fas fa-file-alt"></i> Acte de naissance (original)</li>
+                        <li><i class="fas fa-camera"></i> 2 photos d'identité récentes</li>
+                        <li><i class="fas fa-notes-medical"></i> Carnet de vaccination</li>
+                        <li><i class="fas fa-scroll"></i> Bulletin de l'année précédente</li>
+                        <li><i class="fas fa-id-card"></i> Copie de la pièce d'identité des parents</li>
+                    </ul>
+                </div>
+
+                <!-- Boîte d'aide -->
+                <div class="help-box">
+                    <i class="fas fa-headset"></i>
+                    <h3>Besoin d'aide ?</h3>
+                    <p>Notre secrétariat est disponible pour vous accompagner dans vos démarches.</p>
+                    <a href="https://wa.me/50938073652" target="_blank" rel="noopener" class="btn-whatsapp-help">
+                        <i class="fab fa-whatsapp"></i> Appeler le secrétariat
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="navbar-brand text-white mb-3">
+                    <i class="fas fa-graduation-cap" style="color: var(--accent-gold);"></i> IBT School
+                </h5>
+                <p>Institution Baptiste de Thomassin. Fondée en 1972, nous formons les leaders de demain dans la foi et l'excellence.</p>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h5>Liens Rapides</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="index.html">Accueil</a></li>
+                    <li class="mb-2"><a href="presentation.html">Présentation</a></li>
+                    <li class="mb-2"><a href="staff.html">Staff</a></li>
+                    <li class="mb-2"><a href="evenements.html">Événements</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h5>Contactez-nous</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="fas fa-map-marker-alt me-3" style="color: var(--accent-gold);"></i> Thomassin 32, Haïti</li>
+                    <li class="mb-3"><i class="fab fa-whatsapp me-3" style="color: var(--accent-gold);"></i> +509 3807 3652</li>
+                    <li class="mb-3"><i class="fas fa-envelope me-3" style="color: var(--accent-gold);"></i> instbaptistethomassin.com</li>
+                </ul>
+            </div>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 40px 0 20px;">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2026 IBT School - Institution Baptiste de Thomassin. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script pour générer le message WhatsApp -->
+<script>
+    function envoyerInscription(event) {
+        event.preventDefault(); // Empêche l'envoi classique du formulaire
+
+        // 1. Récupération de toutes les valeurs du formulaire
+        const nom = document.getElementById('nomEleve').value;
+        const prenom = document.getElementById('prenomEleve').value;
+        const naissance = document.getElementById('dateNaissance').value;
+        const sexe = document.getElementById('sexe').value;
+        const classe = document.getElementById('classe').value;
+        
+        const nomPere = document.getElementById('nomPere').value || "Non renseigné";
+        const nomMere = document.getElementById('nomMere').value || "Non renseigné";
+        const tel = document.getElementById('telephone').value;
+        const email = document.getElementById('email').value || "Non renseigné";
+        const adresse = document.getElementById('adresse').value;
+        
+        const ecolePrec = document.getElementById('ecolePrecedente').value || "Aucune";
+        const allergies = document.getElementById('allergies').value || "Aucune";
+
+        // 2. Numéro WhatsApp de l'école
+        const numeroWhatsApp = "50938073652";
+
+        // 3. Construction du message formaté pour WhatsApp
+        const texte = `*--- NOUVELLE DEMANDE D'INSCRIPTION - IBT ---*%0A%0A` +
+                      `*INFORMATIONS ÉLÈVE*%0A` +
+                      `👤 Nom : ${nom}%0A` +
+                      `👤 Prénom : ${prenom}%0A` +
+                      `📅 Naissance : ${naissance}%0A` +
+                      `🚻 Sexe : ${sexe}%0A` +
+                      `🏫 Classe demandée : ${classe}%0A%0A` +
+                      
+                      `*INFORMATIONS PARENTS*%0A` +
+                      `👨 Père : ${nomPere}%0A` +
+                      `👩 Mère : ${nomMere}%0A` +
+                      `📞 Téléphone : ${tel}%0A` +
+                      `✉️ Email : ${email}%0A` +
+                      `📍 Adresse : ${adresse}%0A%0A` +
+                      
+                      `*COMPLÉMENTS*%0A` +
+                      `🏫 Ancienne école : ${ecolePrec}%0A` +
+                      `🩺 Allergies/Médical : ${allergies}%0A%0A` +
+                      
+                      `_Message envoyé depuis le site web de l'IBT._`;
+
+        // 4. Création du lien WhatsApp et ouverture
+        const lienWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${texte}`;
+        window.open(lienWhatsApp, '_blank');
+
+        // 5. Optionnel : Réinitialiser le formulaire après envoi
+        document.getElementById('formInscription').reset();
+    }
+</script>
+
+</body>
+</html>

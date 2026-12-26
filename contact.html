@@ -1,0 +1,1492 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - IBT | Institution Baptiste de Thomassin</title>
+    <meta name="description" content="Contactez l'Institution Baptiste de Thomassin (IBT). Adresse, téléphone, email et formulaire de contact.">
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #003366;
+            --primary-dark: #002244;
+            --secondary-color: #d4af37;
+            --secondary-dark: #b89528;
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --whatsapp-color: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* ============================================
+           HEADER / NAVBAR
+           ============================================ */
+        .header-custom {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom {
+            background-color: transparent;
+            padding: 0.75rem 0;
+            transition: padding 0.3s ease;
+        }
+
+        .header-custom.scrolled {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-custom.scrolled .navbar-custom { padding: 0.4rem 0; }
+
+        .navbar-custom .navbar-brand {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .navbar-brand:hover { transform: scale(1.03); }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            background-color: #fff;
+            padding: 3px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar-brand:hover .logo-img {
+            transform: rotate(-5deg) scale(1.05);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .navbar-custom .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .navbar-custom .brand-text small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.6rem 1rem !important;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active { color: var(--secondary-color); }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0.3rem;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after { transform: scaleX(1); }
+
+        .btn-login {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            padding: 8px 22px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-login:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.7rem;
+        }
+
+        .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4); }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23d4af37' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .page-hero {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.92), rgba(0, 34, 68, 0.95)),
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=1600') center/cover no-repeat;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero h1 span { color: var(--secondary-color); }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        .breadcrumb-custom {
+            background: transparent;
+            padding: 0;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .breadcrumb-custom a { color: var(--secondary-color); text-decoration: none; }
+
+        .breadcrumb-custom .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active { color: rgba(255, 255, 255, 0.7); }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+        .section-padding { padding: 80px 0; }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 750px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           CARTES DE CONTACT
+           ============================================ */
+        .contact-card {
+            background: white;
+            border-radius: 18px;
+            padding: 2.5rem 1.8rem;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .contact-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: rotate(-10deg) scale(1.1);
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .contact-card h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+            font-size: 0.92rem;
+        }
+
+        .contact-card a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .contact-card a:hover { color: var(--secondary-dark); }
+
+        /* ============================================
+           FORMULAIRE + INFO
+           ============================================ */
+        .form-contact-wrapper {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2.5rem 2rem;
+            position: relative;
+        }
+
+        .form-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+        }
+
+        .form-header h3 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .form-body { padding: 2.5rem 2rem; }
+
+        .form-label {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        textarea.form-control { resize: vertical; min-height: 140px; }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.25);
+        }
+
+        /* ============================================
+           BOUTON WHATSAPP
+           ============================================ */
+        .btn-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: #fff;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            border: 2px solid var(--whatsapp-color);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: transparent;
+            color: var(--whatsapp-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp i { font-size: 1.15rem; }
+
+        /* ============================================
+           INFOS SUPPLÉMENTAIRES
+           ============================================ */
+        .info-sidebar {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+        }
+
+        .info-sidebar h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item .icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .info-item h6 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        .info-item p {
+            color: #666;
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .horaires-box {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .horaires-box h6 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .horaires-box .horaire-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e0e0e0;
+            font-size: 0.88rem;
+        }
+
+        .horaires-box .horaire-row:last-child { border-bottom: none; }
+
+        .horaires-box .horaire-row span { color: #666; }
+
+        .horaires-box .horaire-row strong {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           CARTE GOOGLE MAPS
+           ============================================ */
+        .map-section { background: var(--light-bg); }
+
+        .map-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .map-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: 0;
+            filter: grayscale(20%);
+            transition: filter 0.3s ease;
+        }
+
+        .map-wrapper:hover iframe { filter: grayscale(0%); }
+
+        .map-info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .map-info-card h5 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .map-info-card p {
+            color: #666;
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           FAQ CONTACT
+           ============================================ */
+        .faq-section { background: white; }
+
+        .accordion-custom .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            border-radius: 12px !important;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .accordion-custom .accordion-button {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 1.3rem 1.5rem;
+            border: none;
+            box-shadow: none !important;
+        }
+
+        .accordion-custom .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .accordion-custom .accordion-button i {
+            color: var(--secondary-color);
+            margin-right: 12px;
+        }
+
+        .accordion-custom .accordion-body {
+            padding: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           CTA FINAL
+           ============================================ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+            color: var(--primary-color);
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 14px 40px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-cta:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: linear-gradient(180deg, var(--dark-color) 0%, #0f0f0f 100%);
+            color: #b0b0b0;
+            padding: 70px 0 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color) 20%, var(--secondary-color) 80%, transparent);
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            background: #fff;
+            padding: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-brand:hover .footer-logo {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .footer-brand small {
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-top: 0.5rem;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--secondary-color);
+            font-size: 1rem;
+            margin-right: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li { margin-bottom: 0.7rem; }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a i {
+            font-size: 0.7rem;
+            color: var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .footer-links a:hover i { transform: translateX(3px); }
+
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-contact li i {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+            width: 20px;
+            text-align: center;
+        }
+
+        .footer-horaires {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-horaires li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+            font-size: 0.88rem;
+        }
+
+        .footer-horaires li:last-child { border-bottom: none; }
+
+        .footer-horaires span { color: #b0b0b0; }
+
+        .footer-horaires strong {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .footer-divider {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 1.5rem 0;
+        }
+
+        .footer-copyright {
+            font-size: 0.88rem;
+            color: #999;
+        }
+
+        .footer-legal {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-legal a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover { color: var(--secondary-color); }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.4);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 991.98px) {
+            .navbar-custom .navbar-collapse {
+                background-color: var(--primary-dark);
+                margin-top: 0.75rem;
+                padding: 1rem;
+                border-radius: 10px;
+                border-top: 3px solid var(--secondary-color);
+            }
+
+            .navbar-custom .nav-link {
+                padding: 0.75rem 1rem !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .navbar-custom .nav-link::after { display: none; }
+            .navbar-custom .nav-item:last-child { border-bottom: none; margin-top: 0.75rem; }
+            .btn-login { width: 100%; justify-content: center; }
+            .logo-img { width: 45px; height: 45px; }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero { padding: 90px 0 60px; }
+            .page-hero h1 { font-size: 2rem; }
+            .page-hero p { font-size: 1rem; }
+            .section-padding { padding: 50px 0; }
+            .form-body { padding: 1.5rem; }
+            .cta-section h2 { font-size: 1.6rem; }
+            .map-wrapper iframe { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+     <header class="header-custom sticky-top" id="mainHeader">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <!-- LOGO PERSONNALISÉ À GAUCHE (SANS TEXTE) -->
+                <a class="navbar-brand d-flex align-items-center me-auto" href="index.html">
+                    <img src="images/logo-ibt.png" 
+                         alt="Logo Institution Baptiste de Thomassin" 
+                         width="70" height="70">
+                </a>
+
+                <!-- BOUTON TOGGLER MOBILE -->
+                <button class="navbar-toggler" type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#navbarContent" 
+                        aria-controls="navbarContent" 
+                        aria-expanded="false" 
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- LIENS DE NAVIGATION -->
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="pedagogie.html">Pédagogie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#admission">Admission</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-login" href="classroom.html">
+                                <i class="fa-solid fa-user"></i> Classe en ligne
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Contactez-<span>nous</span></h1>
+            <p>Une question ? Un renseignement ? Une demande d'inscription ? Notre équipe est à votre écoute.</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-custom">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+<div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="undex2.html">acceuil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="pedagogie.html">pedagogie></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#admission">Admission</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-login" href="classroom.html">
+                                <i class="fa-solid fa-user"></i> SAle de classe
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+    <!-- ============================================
+         CARTES DE CONTACT
+         ============================================ -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Nous joindre</h2>
+            <p class="section-subtitle">
+                Plusieurs moyens pour nous contacter. Choisissez celui qui vous convient le mieux.
+            </p>
+            
+            <div class="row g-4">
+                <!-- Adresse -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h4>Notre adresse</h4>
+                        <p>Thomassin, Haïti</p>
+                        <p>Route de Kenscoff,<br>près de l'Église Baptiste</p>
+                        <a href="#carte">
+                            <i class="fa-solid fa-map me-1"></i>Voir sur la carte
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Téléphone -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h4>Téléphone</h4>
+                        <p>Appelez-nous aux heures d'ouverture</p>
+                        <p>
+                            <a href="tel:+50936192447">+509 36 19 2447</a><br>
+                            <a href="tel:+50944556677">+509 44 55 6677</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>Écrivez-nous, réponse sous 24h</p>
+                        <p>
+                            <a href="mailto:contact@ibt.edu.ht">contact@ibt.edu.ht</a><br>
+                            <a href="mailto:admission@ibt.edu.ht">admission@ibt.edu.ht</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h4>WhatsApp</h4>
+                        <p>Discutez en direct avec nous</p>
+                        <p>Réponse rapide</p>
+                        <a href="https://wa.me/50936192447" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-whatsapp me-1"></i>Discuter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FORMULAIRE + INFOS
+         ============================================ -->
+    <section class="section-padding" style="background-color: var(--light-bg); padding-top: 20px;">
+        <div class="container">
+            <div class="row g-4">
+                
+                <!-- Formulaire -->
+                <div class="col-lg-8">
+                    <div class="form-contact-wrapper">
+                        <div class="form-header">
+                            <h3><i class="fa-solid fa-paper-plane me-2"></i>Envoyez-nous un message</h3>
+                            <p>Remplissez le formulaire ci-dessous. Nous vous répondrons dans les plus brefs délais.</p>
+                        </div>
+                        <div class="form-body">
+                            <form id="contactForm" novalidate>
+                                <div class="row g-3">
+                                    
+                                    <!-- Nom -->
+                                    <div class="col-md-6">
+                                        <label for="nom" class="form-label">
+                                            Nom complet <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="nom" 
+                                               placeholder="Votre nom et prénom" required>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">
+                                            Adresse email <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="email" class="form-control" id="email" 
+                                               placeholder="votre@email.com" required>
+                                    </div>
+
+                                    <!-- Téléphone -->
+                                    <div class="col-md-6">
+                                        <label for="telephone" class="form-label">
+                                            Téléphone
+                                        </label>
+                                        <input type="tel" class="form-control" id="telephone" 
+                                               placeholder="+509 XX XX XXXX">
+                                    </div>
+
+                                    <!-- Sujet -->
+                                    <div class="col-md-6">
+                                        <label for="sujet" class="form-label">
+                                            Sujet <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="sujet" required>
+                                            <option value="" selected disabled>Choisir un sujet...</option>
+                                            <option value="admission">Demande d'admission</option>
+                                            <option value="inscription">Inscription</option>
+                                            <option value="scolarite">Frais de scolarité</option>
+                                            <option value="horaire">Horaires & calendrier</option>
+                                            <option value="autre">Autre demande</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Message -->
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">
+                                            Votre message <span class="text-danger">*</span>
+                                        </label>
+                                        <textarea class="form-control" id="message" rows="6" 
+                                                  placeholder="Écrivez votre message ici..." required></textarea>
+                                        <div class="form-text">
+                                            <i class="fa-solid fa-circle-info me-1"></i>
+                                            Décrivez votre demande le plus précisément possible (max. 1000 caractères).
+                                        </div>
+                                    </div>
+
+                                    <!-- Consentement -->
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="consentement" required>
+                                            <label class="form-check-label" for="consentement" style="font-size: 0.88rem; color: #666;">
+                                                J'accepte que mes données soient utilisées pour traiter ma demande,
+                                                conformément à la politique de confidentialité de l'IBT.
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Boutons -->
+                                    <div class="col-12">
+                                        <div class="d-flex flex-column flex-sm-row gap-3 mt-2">
+                                            <button type="submit" class="btn btn-submit flex-grow-1">
+                                                <i class="fa-solid fa-paper-plane me-2"></i>Envoyer le message
+                                            </button>
+                                            <a href="https://wa.me/50936192447?text=Bonjour%20IBT%2C%20je%20souhaite%20avoir%20des%20informations."
+                                               target="_blank" rel="noopener"
+                                               class="btn btn-whatsapp flex-grow-1">
+                                                <i class="fa-brands fa-whatsapp me-2"></i>Discuter sur WhatsApp
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar infos -->
+                <div class="col-lg-4">
+                    <div class="info-sidebar">
+                        <h4><i class="fa-solid fa-circle-info me-2"></i>Informations pratiques</h4>
+
+                        <div class="info-item">
+                            <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h6>Adresse</h6>
+                                <p>Thomassin, Haïti<br>Route de Kenscoff, près de l'Église Baptiste</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h6>Téléphone</h6>
+                                <p>+509 36 19 2447<br>+509 44 55 6677</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h6>Email</h6>
+                                <p>contact@ibt.edu.ht<br>admission@ibt.edu.ht</p>
+                            </div>
+                        </div>
+
+                        <div class="horaires-box">
+                            <h6><i class="fa-regular fa-clock me-2"></i>Horaires d'ouverture</h6>
+                            <div class="horaire-row">
+                                <span>Lundi - Vendredi</span>
+                                <strong>7h30 - 16h00</strong>
+                            </div>
+                            <div class="horaire-row">
+                                <span>Samedi</span>
+                                <strong>8h00 - 12h00</strong>
+                            </div>
+                            <div class="horaire-row">
+                                <span>Dimanche</span>
+                                <strong>Fermé</strong>
+                            </div>
+                        </div>
+
+                        <div class="horaires-box" style="border-left-color: var(--primary-color);">
+                            <h6><i class="fa-brands fa-whatsapp me-2"></i>Assistance WhatsApp</h6>
+                            <p style="font-size: 0.88rem; color: #666; margin-bottom: 0.75rem;">
+                                Besoin d'une réponse rapide ? Écrivez-nous directement sur WhatsApp.
+                            </p>
+                            <a href="https://wa.me/50936192447" target="_blank" rel="noopener"
+                               class="btn btn-whatsapp w-100"
+                               style="background-color: var(--whatsapp-color); color: #fff; border-radius: 10px; padding: 0.7rem; font-weight: 600;">
+                                <i class="fa-brands fa-whatsapp me-2"></i>Ouvrir WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CARTE GOOGLE MAPS
+         ============================================ -->
+    <section class="section-padding map-section" id="carte">
+        <div class="container">
+            <h2 class="section-title">Nous trouver</h2>
+            <p class="section-subtitle">
+                L'IBT est située à Thomassin, sur la route de Kenscoff, facilement accessible.
+            </p>
+
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps?q=Thomassin,+Ha%C3%AFti&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Carte de localisation de l'IBT à Thomassin, Haïti">
+                </iframe>
+            </div>
+
+            <div class="map-info-card">
+                <h5><i class="fa-solid fa-location-dot me-2" style="color: var(--secondary-color);"></i>Institution Baptiste de Thomassin</h5>
+                <p>Route de Kenscoff, Thomassin, Haïti<br>
+                   Près de l'Église Baptiste</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FAQ CONTACT
+         ============================================ -->
+    <section class="section-padding faq-section">
+        <div class="container">
+            <h2 class="section-title">Questions fréquentes</h2>
+            <p class="section-subtitle">
+                Retrouvez les réponses aux questions les plus posées concernant la prise de contact et les admissions.
+            </p>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="accordion accordion-custom" id="faqAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    Quel est le délai de réponse à un message ?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse1" class="accordion-collapse collapse show"
+                                 aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Nous nous efforçons de répondre à tous les messages sous 24 à 48 heures ouvrables.
+                                    Pour une réponse plus rapide, vous pouvez nous contacter directement par téléphone
+                                    ou via WhatsApp pendant les heures d'ouverture.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    Comment faire une demande d'inscription ?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse2" class="accordion-collapse collapse"
+                                 aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Pour une demande d'inscription, sélectionnez « Demande d'admission » dans le sujet
+                                    du formulaire de contact, ou écrivez directement à <strong>admission@ibt.edu.ht</strong>.
+                                    Vous pouvez également passer au secrétariat muni des documents requis.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    Puis-je visiter l'établissement avant de m'inscrire ?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse3" class="accordion-collapse collapse"
+                                 aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Oui, les visites sont possibles sur rendez-vous. Contactez-nous par téléphone ou
+                                    via le formulaire pour fixer une date de visite. Nous serons ravis de vous faire
+                                    découvrir nos installations et notre projet éducatif.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    Où trouver les informations sur les frais de scolarité ?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse4" class="accordion-collapse collapse"
+                                 aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Les informations relatives aux frais de scolarité sont disponibles au secrétariat
+                                    et peuvent être demandées via le formulaire (sujet « Frais de scolarité ») ou
+                                    par téléphone. Nous vous fournirons une grille tarifaire détaillée selon le niveau.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA FINAL
+         ============================================ -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à rejoindre la famille IBT ?</h2>
+            <p>
+                Que ce soit pour une inscription, une visite ou simplement pour en savoir plus,
+                notre équipe vous accompagne à chaque étape.
+            </p>
+            <a href="admission.html" class="btn-cta">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Découvrir les admissions
+            </a>
+            <a href="https://wa.me/50936192447" target="_blank" rel="noopener" class="btn-cta"
+               style="background-color: var(--whatsapp-color); border-color: var(--whatsapp-color); color: #fff;">
+                <i class="fa-brands fa-whatsapp me-2"></i>Nous écrire sur WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <!-- Colonne 1 : Présentation -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html" class="footer-brand d-flex align-items-center text-decoration-none mb-3">
+                        <img src="images/logo-ibt.png" 
+                             alt="Logo IBT" 
+                             class="footer-logo me-3"
+                             onerror="this.src='https://via.placeholder.com/50x50/d4af37/003366?text=IBT'">
+                        <div>
+                            <span class="text-white fw-bold d-block" style="font-size: 1.1rem;">IBT</span>
+                            <small class="text-uppercase" style="color: var(--secondary-color); letter-spacing: 1px;">
+                                Institution Baptiste de Thomassin
+                            </small>
+                        </div>
+                    </a>
+                    <p class="footer-text">
+                        Une institution dédiée à l'excellence académique et à la formation intégrale
+                        des élèves, dans un cadre chrétien, à Thomassin, Haïti.
+                    </p>
+                    <div class="footer-social mt-3">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Liens rapides -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5 class="footer-title">Liens rapides</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Présentation</a></li>
+                        <li><a href="qui-sommes-nous.html"><i class="fa-solid fa-chevron-right"></i>Qui sommes-nous</a></li>
+                        <li><a href="a-propos.html"><i class="fa-solid fa-chevron-right"></i>À propos</a></li>
+                        <li><a href="admission.html"><i class="fa-solid fa-chevron-right"></i>Admission</a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Contact -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Contact</h5>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Thomassin, Haïti<br>Route de Kenscoff</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+509 36 19 2447<br>+509 44 55 6677</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>contact@ibt.edu.ht</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4 : Horaires -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Horaires</h5>
+                    <ul class="footer-horaires">
+                        <li><span>Lun - Ven</span><strong>7h30 - 16h00</strong></li>
+                        <li><span>Samedi</span><strong>8h00 - 12h00</strong></li>
+                        <li><span>Dimanche</span><strong>Fermé</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="footer-copyright mb-0">
+                        &copy; <span id="year">2025</span> IBT - Institution Baptiste de Thomassin. Tous droits réservés.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                    <ul class="footer-legal justify-content-center justify-content-md-end">
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton retour en haut -->
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Header : changement de style au défilement
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Bouton retour en haut
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('show', window.scrollY > 300);
+        });
+
+        // Validation simple du formulaire
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!this.checkValidity()) {
+                this.classList.add('was-validated');
+                return;
+            }
+            alert('Merci ! Votre message a bien été pris en compte. Nous vous répondrons sous 24h.');
+            this.reset();
+            this.classList.remove('was-validated');
+        });
+
+        // Année dynamique dans le footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

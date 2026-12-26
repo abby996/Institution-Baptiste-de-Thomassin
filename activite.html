@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activités - IBT | Institution Baptiste de Thomassin</title>
+    <meta name="description" content="Découvrez les activités parascolaires, sportives, culturelles et spirituelles de l'Institution Baptiste de Thomassin (IBT).">
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #003366;
+            --primary-dark: #002244;
+            --secondary-color: #d4af37;
+            --secondary-dark: #b89528;
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* ============================================
+           HEADER / NAVBAR (identique)
+           ============================================ */
+        .header-custom {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom {
+            background-color: transparent;
+            padding: 0.75rem 0;
+            transition: padding 0.3s ease;
+        }
+
+        .header-custom.scrolled {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-custom.scrolled .navbar-custom { padding: 0.4rem 0; }
+
+        .navbar-custom .navbar-brand {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .navbar-brand:hover { transform: scale(1.03); }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            background-color: #fff;
+            padding: 3px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar-brand:hover .logo-img {
+            transform: rotate(-5deg) scale(1.05);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .navbar-custom .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .navbar-custom .brand-text small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.6rem 1rem !important;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active { color: var(--secondary-color); }
+
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0.3rem;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after { transform: scaleX(1); }
+
+        .btn-login {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            padding: 8px 22px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-login:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.7rem;
+        }
+
+        .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4); }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23d4af37' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .page-hero {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.92), rgba(0, 34, 68, 0.95)),
+                        url('https://images.unsplash.com/photo-1526676037777-05a232554f77?q=80&w=1600') center/cover no-repeat;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero h1 span { color: var(--secondary-color); }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        .breadcrumb-custom {
+            background: transparent;
+            padding: 0;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .breadcrumb-custom a { color: var(--secondary-color); text-decoration: none; }
+
+        .breadcrumb-custom .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active { color: rgba(255, 255, 255, 0.7); }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+        .section-padding { padding: 80px 0; }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 750px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           CARTES D'ACTIVITÉS
+           ============================================ */
+        .activity-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+        }
+
+        .activity-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .activity-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .activity-card:hover .activity-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .activity-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .activity-body {
+            padding: 1.8rem;
+        }
+
+        .activity-body h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-body h4 i {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+
+        .activity-body p {
+            color: #666;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .activity-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.82rem;
+            color: #888;
+        }
+
+        .activity-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .activity-meta i {
+            color: var(--primary-color);
+        }
+
+        /* ============================================
+           SECTION HORAIRES
+           ============================================ */
+        .horaire-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .horaire-section::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .horaire-section .section-title { color: white; }
+
+        .horaire-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .horaire-card:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .horaire-card h5 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .horaire-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .horaire-card li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .horaire-card li:last-child { border-bottom: none; }
+
+        .horaire-card li span:last-child {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           SECTION GALERIE / APPEL À L'ACTION
+           ============================================ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+            color: var(--primary-color);
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 14px 40px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-cta:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============================================
+           FOOTER (identique)
+           ============================================ */
+        footer {
+            background-color: var(--dark-color);
+            color: #ccc;
+            padding: 60px 0 20px;
+        }
+
+        footer a { color: #ccc; text-decoration: none; transition: color 0.3s ease; }
+        footer a:hover { color: var(--secondary-color); }
+        footer h5 { color: white; margin-bottom: 1.2rem; }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-icons a:hover { transform: translateY(-3px); }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 991.98px) {
+            .navbar-custom .navbar-collapse {
+                background-color: var(--primary-dark);
+                margin-top: 0.75rem;
+                padding: 1rem;
+                border-radius: 10px;
+                border-top: 3px solid var(--secondary-color);
+            }
+
+            .navbar-custom .nav-link {
+                padding: 0.75rem 1rem !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .navbar-custom .nav-link::after { display: none; }
+            .navbar-custom .nav-item:last-child { border-bottom: none; margin-top: 0.75rem; }
+            .btn-login { width: 100%; justify-content: center; }
+            .logo-img { width: 45px; height: 45px; }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero { padding: 90px 0 60px; }
+            .page-hero h1 { font-size: 2rem; }
+            .page-hero p { font-size: 1rem; }
+            .section-padding { padding: 50px 0; }
+            .cta-section h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header-custom sticky-top" id="mainHeader">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="images/logo-ibt.png" 
+                         alt="Logo IBT" 
+                         class="logo-img me-2"
+                         onerror="this.src='https://via.placeholder.com/55x55/d4af37/003366?text=IBT'">
+                    <span class="brand-text">
+                        IBT
+                        <small>Institution Baptiste</small>
+                    </span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#navbarContent" 
+                        aria-controls="navbarContent" 
+                        aria-expanded="false" 
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Présentation</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="qui-sommes-nous.html">Qui sommes-nous</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="a-propos.html">À propos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="activites.html">Activités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#emplacement">Où sommes-nous</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admission.html">Admission</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-login" href="#connexion">
+                                <i class="fa-solid fa-user"></i> Se connecter
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Nos <span>Activités</span></h1>
+            <p>À l'IBT, l'apprentissage ne se limite pas à la salle de classe. Découvrez une multitude d'activités qui favorisent l'épanouissement, la créativité et la foi de chaque élève.</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-custom">
+                    <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Activités</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ============================================
+         INTRODUCTION / ACTIVITÉS PARASCOLAIRES
+         ============================================ -->
+    <section class="section-padding" id="parascolaires">
+        <div class="container">
+            <h2 class="section-title">Activités Parascolaires</h2>
+            <p class="section-subtitle">
+                Nos activités parascolaires sont conçues pour développer les talents, renforcer la confiance en soi 
+                et cultiver l'esprit d'équipe. Elles sont encadrées par des professionnels passionnés.
+            </p>
+
+            <div class="row g-4">
+                <!-- Football -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=800" alt="Football">
+                            <span class="activity-badge">Sport</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-futbol"></i>Football</h4>
+                            <p>Développez l'esprit d'équipe, la discipline et la condition physique sur le terrain. Entraînements hebdomadaires et matchs inter-écoles.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mer. 15h-17h</span>
+                                <span><i class="fa-solid fa-user-group"></i> 8-18 ans</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basket-ball -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800" alt="Basket-ball">
+                            <span class="activity-badge">Sport</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-basketball"></i>Basket-ball</h4>
+                            <p>Un sport collectif dynamique pour améliorer la coordination, l'agilité et l'esprit de compétition saine.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Ven. 15h-17h</span>
+                                <span><i class="fa-solid fa-user-group"></i> 10-18 ans</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chorale -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=800" alt="Chorale">
+                            <span class="activity-badge">Musique</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-music"></i>Chorale & Louange</h4>
+                            <p>Exprimez votre foi à travers le chant. La chorale se produit lors des célébrations et événements de l'école.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mar. & Jeu. 12h-13h</span>
+                                <span><i class="fa-solid fa-user-group"></i> Tous niveaux</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Théâtre -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=800" alt="Théâtre">
+                            <span class="activity-badge">Culture</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-masks-theater"></i>Théâtre & Expression</h4>
+                            <p>Développez l'aisance à l'oral, la confiance en soi et la créativité à travers des ateliers de théâtre et de déclamation.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Sam. 9h-11h</span>
+                                <span><i class="fa-solid fa-user-group"></i> 8-18 ans</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danse -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=800" alt="Danse">
+                            <span class="activity-badge">Culture</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-person-dancing"></i>Danse</h4>
+                            <p>Initiation à la danse folklorique haïtienne et moderne. Un moyen d'expression corporelle et de valorisation culturelle.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mer. 14h-16h</span>
+                                <span><i class="fa-solid fa-user-group"></i> 6-18 ans</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Club de lecture -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800" alt="Club de lecture">
+                            <span class="activity-badge">Académique</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-book-open-reader"></i>Club de Lecture</h4>
+                            <p>Stimulez le goût de la lecture, enrichissez le vocabulaire et développez l'esprit critique à travers des échanges littéraires.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Jeu. 12h-13h</span>
+                                <span><i class="fa-solid fa-user-group"></i> 10-18 ans</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ACTIVITÉS SPIRITUELLES
+         ============================================ -->
+    <section class="section-padding" style="background-color: var(--light-bg);" id="spirituelles">
+        <div class="container">
+            <h2 class="section-title">Vie Spirituelle</h2>
+            <p class="section-subtitle">
+                En tant qu'institution baptiste, la foi occupe une place centrale dans notre projet éducatif. 
+                Nous proposons des activités qui nourrissent la spiritualité de chaque élève.
+            </p>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?q=80&w=800" alt="Chapelle">
+                            <span class="activity-badge">Spirituel</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-church"></i>Chapelle</h4>
+                            <p>Culte hebdomadaire pour les élèves, avec messages inspirants, prières et chants de louange.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Ven. 8h-9h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=800" alt="Groupe de prière">
+                            <span class="activity-badge">Spirituel</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-hands-praying"></i>Groupe de Prière</h4>
+                            <p>Moments de partage et d'intercession pour renforcer la foi et la solidarité entre élèves.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mar. 12h-13h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=800" alt="Étude biblique">
+                            <span class="activity-badge">Spirituel</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-book-bible"></i>Étude Biblique</h4>
+                            <p>Approfondissement de la Parole de Dieu en petits groupes, adapté à chaque tranche d'âge.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mer. 12h-13h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="activity-card">
+                        <div class="activity-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=800" alt="Camp biblique">
+                            <span class="activity-badge">Spirituel</span>
+                        </div>
+                        <div class="activity-body">
+                            <h4><i class="fa-solid fa-campground"></i>Camp Biblique</h4>
+                            <p>Un week-end annuel de retraite spirituelle, de communion fraternelle et d'activités en plein air.</p>
+                            <div class="activity-meta">
+                                <span><i class="fa-solid fa-calendar"></i> Annuel - Avril</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HORAIRES DES ACTIVITÉS
+         ============================================ -->
+    <section class="section-padding horaire-section" id="horaires">
+        <div class="container position-relative">
+            <h2 class="section-title">Horaires des Activités</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.85);">
+                Consultez le planning hebdomadaire de nos activités. Les horaires peuvent être ajustés en fonction du calendrier scolaire.
+            </p>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="horaire-card">
+                        <h5><i class="fa-solid fa-calendar-day me-2"></i>Lundi</h5>
+                        <ul>
+                            <li><span>Chorale</span><span>12h-13h</span></li>
+                            <li><span>Club de lecture</span><span>13h-14h</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="horaire-card">
+                        <h5><i class="fa-solid fa-calendar-day me-2"></i>Mardi</h5>
+                        <ul>
+                            <li><span>Groupe de prière</span><span>12h-13h</span></li>
+                            <li><span>Théâtre</span><span>15h-17h</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="horaire-card">
+                        <h5><i class="fa-solid fa-calendar-day me-2"></i>Mercredi</h5>
+                        <ul>
+                            <li><span>Football</span><span>15h-17h</span></li>
+                            <li><span>Danse</span><span>14h-16h</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="horaire-card">
+                        <h5><i class="fa-solid fa-calendar-day me-2"></i>Jeudi & Vendredi</h5>
+                        <ul>
+                            <li><span>Étude biblique</span><span>12h-13h</span></li>
+                            <li><span>Basket-ball</span><span>15h-17h</span></li>
+                            <li><span>Chapelle</span><span>Ven. 8h-9h</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA FINAL
+         ============================================ -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Envie d'inscrire votre enfant à nos activités ?</h2>
+            <p>Les inscriptions aux activités parascolaires sont ouvertes à tous les élèves de l'IBT. 
+               Contactez le secrétariat pour plus d'informations ou remplissez le formulaire de préinscription.</p>
+            <a href="form.html" class="btn-cta">
+                <i class="fa-solid fa-file-pen me-2"></i>Formulaire de préinscription
+            </a>
+            <a href="contact.html" class="btn-cta">
+                <i class="fa-solid fa-location-dot me-2"></i>Nous contacter
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5>IBT</h5>
+                    <p style="font-size: 0.9rem;">
+                        Institution Baptiste de
